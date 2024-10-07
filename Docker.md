@@ -32,7 +32,8 @@ Explanation:
 7. The  _**CMD ["python","app.py"]**_ command runs your Python application when the container starts.
 
 Screenshot:
-Add a screenshot of the Dockerfile created in your project directory.
+![screenshot of the Dockerfile created in your project directory.](https://github.com/Hash2402/WebProject/blob/master/wiki/Screenshot%202024-10-06%20213028.png)
+
 
 
 ## Step 2: Build the Docker Image
@@ -47,7 +48,7 @@ After the build completes, check if the image was created successfully by runnin
 > docker images
 
 Screenshot:
-Add a screenshot showing the terminal command and output of the image being built successfully.
+![screenshot showing the terminal command and output of the image being built successfully.](https://github.com/Hash2402/WebProject/blob/master/wiki/Screenshot%202024-10-06%20213208.png)
 
 ## Step 3: Push the Docker Image to a Registry
 
@@ -64,7 +65,7 @@ Push to DockerHub:
 
 
 Screenshot:
-Add screenshots showing the DockerHub/ECR console and commands.
+![screenshots showing the DockerHub/ECR console and commands.](https://github.com/Hash2402/WebProject/blob/master/wiki/Screenshot%202024-10-06%20213919.png)
 
 ## Step 4: Deploy the Docker Container on EC2
 * SSH into your EC2 instance:
