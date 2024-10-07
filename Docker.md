@@ -5,31 +5,31 @@
 * Create a Dockerfile:
 In the root of your project folder, create a file named Dockerfile and add the following content:
 
-FROM python:3.9-slim
+> FROM python:3.9-slim
 
-WORKDIR /app
+> WORKDIR /app
 
-COPY requirements.txt .
+> COPY requirements.txt .
 
-RUN pip install --no-cache-dir -r requirements.txt
+> RUN pip install --no-cache-dir -r requirements.txt
 
-COPY . .
+> COPY . .
 
-EXPOSE 5000
+> EXPOSE 5000
 
-CMD ["python","app.py"]
+> CMD ["python","app.py"]
 
 ***
 
 Explanation:
 
-1. The FROM python:3.9-slim line uses a lightweight Python 3.9 image as the base image.
-2. The WORKDIR /app command sets the working directory inside the container to /app.
-3. The COPY requirements.txt . command copies your requirements.txt file into the container.
-4. The RUN pip install --no-cache-dir -r requirements.txt installs the required Python packages.
-5. The COPY . . command copies the rest of your application files into the container.
-6. The EXPOSE 5000 makes the application accessible on port 5000.
-7. The CMD ["python","app.py"] command runs your Python application when the container starts.
+1. The _**FROM**_ python:3.9-slim line uses a lightweight Python 3.9 image as the base image.
+2. The _**WORKDIR /app**_ command sets the working directory inside the container to /app.
+3. The _**COPY requirements.txt .**_ command copies your requirements.txt file into the container.
+4. The _**RUN pip install --no-cache-dir -r requirements.txt**_ installs the required Python packages.
+5. The _**COPY . .**_ command copies the rest of your application files into the container.
+6. The _**EXPOSE 5000**_ makes the application accessible on port 5000.
+7. The  _**CMD ["python","app.py"]**_ command runs your Python application when the container starts.
 
 Screenshot:
 Add a screenshot of the Dockerfile created in your project directory.
@@ -39,12 +39,12 @@ Add a screenshot of the Dockerfile created in your project directory.
 * Open your terminal.
 
 * Run the command to build the Docker image:
-**docker build -t your-image-name .**
+> docker build -t your-image-name .
 * Replace your-image-name with a suitable name for your Docker image.
 
 * Verify the Image:
 After the build completes, check if the image was created successfully by running:
-**docker images**
+> docker images
 
 Screenshot:
 Add a screenshot showing the terminal command and output of the image being built successfully.
@@ -54,13 +54,13 @@ Add a screenshot showing the terminal command and output of the image being buil
 
 Push to DockerHub:
 * Tag your image for DockerHub:
-**docker tag your-image-name:latest your-dockerhub-username/your-repo-name:latest**
+> docker tag your-image-name:latest your-dockerhub-username/your-repo-name:latest
 
 * Log in to DockerHub:
-**docker login**
+> docker login
 
 * Push the image to DockerHub:
-**docker push your-dockerhub-username/your-repo-name:latest**
+> docker push your-dockerhub-username/your-repo-name:latest
 
 
 Screenshot:
@@ -69,23 +69,23 @@ Add screenshots showing the DockerHub/ECR console and commands.
 ## Step 4: Deploy the Docker Container on EC2
 * SSH into your EC2 instance:
 Use the command:
-**ssh -i "your-key.pem" ubuntu@your-ec2-ip**
+> ssh -i "your-key.pem" ubuntu@your-ec2-ip
 * Replace your-key.pem with your key file path and your-ec2-ip with your EC2 instance's IP.
 
 * Install Docker on EC2:
 If Docker isn't installed on your EC2 instance, install it with the following commands:
-**sudo apt update**
-**sudo apt install docker.io**
-**sudo systemctl start docker**
-**sudo systemctl enable docker**
+> sudo apt update
+> sudo apt install docker.io
+> sudo systemctl start docker
+> sudo systemctl enable docker
 
 * Pull your Docker image:
 Pull your Docker image from DockerHub or AWS ECR using:
-**docker pull your-dockerhub-username/your-repo-name:latest**
+> docker pull your-dockerhub-username/your-repo-name:latest
 
 * Run the Docker container:
 Start the container and expose it on port 80:
-* docker run -d -p 80:80 your-dockerhub-username/your-repo-name:latest
+> docker run -d -p 80:80 your-dockerhub-username/your-repo-name:latest
 
 * Access the Deployed Website:
 Visit the EC2 instance's public IP address (port 80) in your browser to access your deployed website.
