@@ -89,7 +89,7 @@ Start the container and expose it on port 5000:
 > docker run -d -p 5000:5000 your-dockerhub-username/your-repo-name:latest
 
 * Access the Deployed Website:
-Visit the EC2 instance's public IP address (port 80) in your browser to access your deployed website.
+Visit the EC2 instance's public IP address (port 5000) in your browser to access your deployed website.
 
 Screenshot:
 Add a screenshot showing your website running on the EC2 instance.
