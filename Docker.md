@@ -85,8 +85,8 @@ Pull your Docker image from DockerHub or AWS ECR using:
 > docker pull your-dockerhub-username/your-repo-name:latest
 
 * Run the Docker container:
-Start the container and expose it on port 80:
-> docker run -d -p 80:80 your-dockerhub-username/your-repo-name:latest
+Start the container and expose it on port 5000:
+> docker run -d -p 5000:5000 your-dockerhub-username/your-repo-name:latest
 
 * Access the Deployed Website:
 Visit the EC2 instance's public IP address (port 80) in your browser to access your deployed website.
