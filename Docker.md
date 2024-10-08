@@ -124,6 +124,7 @@ After these steps, Apache2 will be installed and running on your EC2 instance.
 Verify this bt visiting the EC2 instance's public IP address in your browser.
 
 
+
 ## Step 7: Deploy Docker Container on EC2
 
 1. **Pull your Docker image** from DockerHub:
@@ -140,8 +141,12 @@ Verify this bt visiting the EC2 instance's public IP address in your browser.
     ```bash
     sudo docker ps
     ```
+
+Screenshot:
+<img width="1552" alt="Screenshot 2024-10-07 at 6 03 47 PM" src="https://github.com/user-attachments/assets/a03dcada-a48b-40bc-9a3c-ec840b20f59b">
+
 Once the container is running, you can access your application by visiting `http://your-ec2-ip:5000` in your browser.
 
 
 Screenshot:
-Add a screenshot showing your website running on the EC2 instance.
+<img width="1552" alt="Screenshot 2024-10-07 at 6 04 14 PM" src="https://github.com/user-attachments/assets/d5f66e19-d7ab-4eb5-9901-75f3ad8522c4">
