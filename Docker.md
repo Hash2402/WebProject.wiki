@@ -68,12 +68,6 @@ Screenshot:
 ![screenshots showing the DockerHub/ECR console and commands.](https://github.com/Hash2402/WebProject/blob/master/wiki/Screenshot%202024-10-06%20213919.png)
 
 
-
-
-
-
-
-
 ## Step 4: Launch an AWS EC2 Instance
 1. Go to the AWS EC2 dashboard and click **Launch Instance**.
 2. Select an **Amazon Machine Image (AMI)** (e.g., Ubuntu 20.04).
