@@ -67,29 +67,87 @@ Push to DockerHub:
 Screenshot:
 ![screenshots showing the DockerHub/ECR console and commands.](https://github.com/Hash2402/WebProject/blob/master/wiki/Screenshot%202024-10-06%20213919.png)
 
-## Step 4: Deploy the Docker Container on EC2
-* SSH into your EC2 instance:
-Use the command:
-> ssh -i "your-key.pem" ubuntu@your-ec2-ip
-* Replace your-key.pem with your key file path and your-ec2-ip with your EC2 instance's IP.
 
-* Install Docker on EC2:
-If Docker isn't installed on your EC2 instance, install it with the following commands:
-> sudo apt update
-> sudo apt install docker.io
-> sudo systemctl start docker
-> sudo systemctl enable docker
 
-* Pull your Docker image:
-Pull your Docker image from DockerHub or AWS ECR using:
-> docker pull your-dockerhub-username/your-repo-name:latest
 
-* Run the Docker container:
-Start the container and expose it on port 5000:
-> docker run -d -p 5000:5000 your-dockerhub-username/your-repo-name:latest
 
-* Access the Deployed Website:
-Visit the EC2 instance's public IP address (port 5000) in your browser to access your deployed website.
+
+
+
+## Step 4: Launch an AWS EC2 Instance
+1. Go to the AWS EC2 dashboard and click **Launch Instance**.
+2. Select an **Amazon Machine Image (AMI)** (e.g., Ubuntu 20.04).
+3. Choose **t2.micro** for the instance type (Free tier eligible).
+4. Configure **security groups** to allow SSH, HTTP, and HTTPS.
+5. Create or select a **key pair** and download it.
+6. Use AWS connect to connect the EC2. 
+
+## Step 5: Install Docker on EC2
+
+1. **Update the package lists:**
+    ```bash
+    sudo apt update
+    ```
+
+2. **Install Docker:**
+    ```bash
+    sudo apt install docker.io
+    ```
+
+3. **Start Docker service:**
+    ```bash
+    sudo systemctl start docker
+    ```
+
+4. **Enable Docker to start on boot:**
+    ```bash
+    sudo systemctl enable docker
+    ```
+
+## Step 6: Install Apache2 on EC2
+
+1. **Update package lists** to ensure you have the latest versions:
+    ```bash
+    sudo apt update
+    ```
+
+2. **Install Apache2** using the following command:
+    ```bash
+    sudo apt install apache2 -y
+    ```
+
+3. **Start Apache2 service**:
+    ```bash
+    sudo systemctl start apache2
+    ```
+
+4. **Enable Apache2 to start on boot**:
+    ```bash
+    sudo systemctl enable apache2
+    ```
+
+After these steps, Apache2 will be installed and running on your EC2 instance. 
+Verify this bt visiting the EC2 instance's public IP address in your browser.
+
+
+## Step 7: Deploy Docker Container on EC2
+
+1. **Pull your Docker image** from DockerHub:
+    ```bash
+    sudo docker pull harsh546/visionaryml:latest
+    ```
+
+2. **Run the Docker container** and expose it on port 5000:
+    ```bash
+    sudo docker run -d -p 5000:5000 harsh546/visionaryml:latest
+    ```
+
+3. **Verify the running container**:
+    ```bash
+    sudo docker ps
+    ```
+Once the container is running, you can access your application by visiting `http://your-ec2-ip:5000` in your browser.
+
 
 Screenshot:
 Add a screenshot showing your website running on the EC2 instance.
